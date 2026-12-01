@@ -1,3 +1,10 @@
+# 2.0.15 - Valheim 1.0.32 Update & Container Feeding Fix
+* **Container Feeding Guard (`Components/Forager.cs`)**:
+  * Guarded `Container.m_nview` validity in `Forager.ConsumeFromContainer` before invoking `IsInUse()` and `RemoveOneItem()`, and added null guards for `m_shared.m_name` and `AutoFeedRedux.Log` (resolves `AUTOFEEDREDUX-2`).
+* **Dependency & Engine Alignment**:
+  * Updated internalized dependency `Vapok.Valheim.Common` to 3.1032.1.
+  * Updated `JotunnLib` to 2.30.3 and aligned game assembly references to Valheim 1.0.32.
+
 # 2.0.14 - Valheim 1.0.30 Update & Dependency Alignment
 * **Dependency & Engine Alignment**:
   * Updated internalized dependency `Vapok.Valheim.Common` to 3.1030.1.
