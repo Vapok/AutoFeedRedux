@@ -251,10 +251,10 @@ public class Forager : MonoBehaviour
 
     private bool ConsumeFromContainer(Container container, ItemDrop foodItem, MonsterAI monsterAI, Humanoid humanoid)
     {
-        if (container == null || !container || container.IsInUse())
+        if (container == null || !container || container.m_nview == null || !container.m_nview.IsValid() || container.IsInUse())
             return false;
 
-        if (foodItem == null || !foodItem || foodItem.m_itemData == null || foodItem.m_itemData.m_shared == null)
+        if (foodItem == null || !foodItem || foodItem.m_itemData == null || foodItem.m_itemData.m_shared == null || string.IsNullOrEmpty(foodItem.m_itemData.m_shared.m_name))
             return false;
 
         Inventory inventory = container.GetInventory();
@@ -265,7 +265,7 @@ public class Forager : MonoBehaviour
         if (invItem == null)
             return false;
 
-        if (container.m_nview != null && container.m_nview.IsValid() && !container.m_nview.IsOwner())
+        if (!container.m_nview.IsOwner())
         {
             container.m_nview.ClaimOwnership();
         }
@@ -275,7 +275,10 @@ public class Forager : MonoBehaviour
 
         string creatureName = monsterAI != null ? monsterAI.name : "Creature";
         string containerName = container.name;
-        AutoFeedRedux.Log.Debug($"{creatureName} consumed {foodItem.name} from {containerName}");
+        if (AutoFeedRedux.Log != null)
+        {
+            AutoFeedRedux.Log.Debug($"{creatureName} consumed {foodItem.name} from {containerName}");
+        }
 
         bool invokedConsumed = false;
         if (monsterAI != null && monsterAI.m_onConsumedItem != null)
