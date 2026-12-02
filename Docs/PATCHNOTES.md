@@ -1,3 +1,8 @@
+# 2.0.16 - Store Packaging & Dependency Alignment
+* **Dual-Flavor Store Build Pipeline**:
+  * Updated internalized dependency `Vapok.Valheim.Common` to `3.1032.2`.
+  * Added MSBuild `StoreTarget=Hexium` configuration so Thunderstore `Release` builds link the clean public NuGet package while Hexium, Nexus Mods, and GitHub Releases link the guarded `Hexium` build.
+
 # 2.0.15 - Valheim 1.0.32 Update & Container Feeding Fix
 * **Container Feeding Guard (`Components/Forager.cs`)**:
   * Guarded `Container.m_nview` validity in `Forager.ConsumeFromContainer` before invoking `IsInUse()` and `RemoveOneItem()`, and added null guards for `m_shared.m_name` and `AutoFeedRedux.Log` (resolves `AUTOFEEDREDUX-2`).
